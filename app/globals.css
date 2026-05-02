@@ -1,26 +1,143 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
+/* =========================
+   THEME MAPPING (TAILWIND)
+========================= */
 @theme inline {
+  --font-jakarta: var(--font-plus-jakarta-sans);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-destructive: var(--destructive);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* =========================
+   LIGHT MODE (MAIN DESIGN)
+========================= */
+:root {
+  /* BASE */
+  --background: #f3f4f4;
+  --foreground: #2b1c15;
+
+  /* CARD */
+  --card: #fce3d9;
+  --card-foreground: #2b1c15;
+
+  /* POPOVER */
+  --popover: #fff6f1;
+  --popover-foreground: #2b1c15;
+
+  /* PRIMARY (ORANGE) */
+  --primary: #f97316;
+  --primary-foreground: #ffffff;
+
+  /* SECONDARY (BROWN) */
+  --secondary: #ac653d;
+  --secondary-foreground: #ffffff;
+
+  /* TERTIARY → ACCENT (GREEN) */
+  --accent: #008a3d;
+  --accent-foreground: #ffffff;
+
+  /* NEUTRAL SYSTEM */
+  --muted: #f3e5de;
+  --muted-foreground: #86736a;
+
+  /* UI */
+  --border: #e5d2c8;
+  --input: #e5d2c8;
+  --ring: #f97316;
+
+  /* STATE */
+  --destructive: #dc2626;
+
+  /* EXTRA (optional scaling) */
+  --success: #22c55e;
+  --warning: #f97316;
+  --info: #38bdf8;
+
+  /* RADIUS */
+  --radius: 0.625rem;
+}
+
+/* =========================
+   DARK MODE (CLEAN VERSION)
+========================= */
+.dark {
+  --background: #1a120e;
+  --foreground: #ffede6;
+
+  --card: #2a1c16;
+  --card-foreground: #ffede6;
+
+  --popover: #2a1c16;
+  --popover-foreground: #ffede6;
+
+  --primary: #f97316;
+  --primary-foreground: #ffffff;
+
+  --secondary: #ac653d;
+  --secondary-foreground: #ffffff;
+
+  --accent: #22c55e;
+  --accent-foreground: #ffffff;
+
+  --muted: #2a1c16;
+  --muted-foreground: #c2a79b;
+
+  --border: #3a2a23;
+  --input: #3a2a23;
+  --ring: #f97316;
+
+  --destructive: #f87171;
+}
+
+/* =========================
+   BASE STYLE
+========================= */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    @apply font-sans;
+  }
 }
